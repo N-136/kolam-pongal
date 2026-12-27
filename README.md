@@ -95,6 +95,19 @@ Inspired by this tradition, **Kolam: A Pongal Celebration** transforms the art o
 
 ---
 
+## Browser Compatibility
+
+The game is designed to run in modern web browsers, including:
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Apple Safari
+
+A stable internet connection is required to initially access the deployed game. Once loaded, the game can run without external API calls or additional network dependencies.
+
+---
+
 ## Technologies Used
 
 - **HTML5** (semantic markup & Canvas 2D)
