@@ -8,6 +8,29 @@ Built entirely with **free, zero-dependency HTML, CSS, vanilla JavaScript, SVG, 
 
 ---
 
+## Play the Game
+
+Play **Kolam: A Pongal Celebration** directly in your browser:
+
+[🎮 Play Kolam: A Pongal Celebration](https://n-136.github.io/kolam-pongal/)
+
+---
+
+## Festival Theme & Game Concept
+
+**Pongal** is a traditional Tamil harvest festival celebrated in gratitude for nature, the Sun, cattle, and a successful harvest. One of its beautiful traditions is creating intricate kolam designs at the entrances of homes using dots and flowing patterns.
+
+Inspired by this tradition, **Kolam: A Pongal Celebration** transforms the art of kolam drawing into an interactive geometric puzzle game.
+
+### Objectives
+
+- Introduce players to the traditional art of Tamil pulli kolam.
+- Create an enjoyable and relaxing drawing-based puzzle experience.
+- Challenge players to trace increasingly complex geometric patterns with precision.
+- Celebrate Pongal through festive visuals, traditional motifs, and interactive gameplay.
+
+---
+
 ## Screenshots
 
 | Main Menu (Desktop) | Level Select (6 Levels) | Level 6 — Thai Thirunaal (Mobile) |
@@ -57,14 +80,6 @@ Built entirely with **free, zero-dependency HTML, CSS, vanilla JavaScript, SVG, 
 
 ---
 
-## Play the Game
-
-Play **Kolam: A Pongal Celebration** directly in your browser:
-
-[🎮 Play Kolam: A Pongal Celebration](https://n-136.github.io/kolam-pongal/)
-
----
-
 ## Controls
 
 | Action | Mouse / Touch | Keyboard |
@@ -82,6 +97,39 @@ Play **Kolam: A Pongal Celebration** directly in your browser:
 - **CSS3** (custom properties, responsive 2×3 / 1-column layouts, keyframe animations, `prefers-reduced-motion`)
 - **Vanilla JavaScript** (ES5/ES6 browser APIs, Pointer Events, `requestAnimationFrame`, `localStorage`)
 - **Inline SVG** (hand-coded geometric Pongal emblems and corner flourishes)
+
+### Development Tools & Platforms
+
+- **Visual Studio Code (VS Code)** – Editing and modifying source code.
+- **Google Antigravity** – AI-assisted coding and project development.
+- **Git** – Version control and tracking project changes.
+- **GitHub** – Source-code repository and collaboration-free project hosting.
+- **GitHub Pages** – Free deployment and hosting of the playable game.
+
+---
+
+## System Architecture
+
+The game follows a modular, client-side architecture built with HTML, CSS, and vanilla JavaScript.
+
+### Core Components
+
+- **Presentation Layer:** HTML and CSS manage the game interface, menus, level selection, modals, and responsive layouts.
+- **Level Management:** `levels.js` stores the predefined Kolam dot grids and tracing paths for all six levels.
+- **Drawing Engine:** `game.js` handles mouse and touch input, pointer tracking, and drawing interactions.
+- **Rendering & Scoring:** `kolam.js` uses HTML5 Canvas to render the patterns and calculate tracing accuracy based on coverage and precision.
+- **Visual Effects:** `effects.js` manages animations, particles, tracing effects, and festive visual feedback.
+- **Game State Management:** `main.js` handles navigation, level unlocking, star tracking, progress persistence, and completion.
+
+### Gameplay Flow
+
+1. The player selects an available level.
+2. The game loads the corresponding dot grid and reference path.
+3. The player traces the pattern using mouse or touch input.
+4. The drawing engine captures the stroke.
+5. The scoring system evaluates coverage and precision.
+6. The game awards stars and updates level progression.
+7. Progress is saved locally using `localStorage`.
 
 ---
 
@@ -169,6 +217,17 @@ If you want to host your own copy:
 7. Open the deployment URL shown in your Pages settings.
 
 No paid hosting, external APIs, or build tools are required.
+
+---
+
+## Credits & Acknowledgements
+
+- **Kolam Inspiration:** Traditional Tamil pulli kolam art and Pongal celebrations.
+- **Visual Assets:** Geometric patterns, ornaments, and visual effects are implemented directly using CSS, inline SVG, and HTML5 Canvas.
+- **External Assets:** No third-party images, audio, fonts, or external visual assets are used.
+- **Development Assistance:** Google Antigravity was used as an AI-assisted development tool.
+
+This project is an original interactive interpretation of traditional kolam art.
 
 ---
 
