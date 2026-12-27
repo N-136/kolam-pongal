@@ -61,7 +61,7 @@ Built entirely with **free, zero-dependency HTML, CSS, vanilla JavaScript, SVG, 
 
 Play **Kolam: A Pongal Celebration** directly in your browser:
 
-–> https://n-136.github.io/kolam-pongal/
+[🎮 Play Kolam: A Pongal Celebration](https://n-136.github.io/kolam-pongal/)
 
 ---
 
@@ -124,26 +124,51 @@ Then visit `http://127.0.0.1:8090/` in your browser.
 
 ---
 
-## Deploy for Free with GitHub Pages
+## Deployment
 
-*(Note: Live deployment is a manual step for the repository owner — verify the live URL in your browser after enabling Pages.)*
+**Kolam: A Pongal Celebration** is hosted for free using GitHub Pages.
 
-1. Create a new **public** repository on GitHub (for example, `kolam-pongal-celebration`).
-2. Inside the project folder, initialize Git and push your files:
-   ```bash
-   git init
-   git add .
-   git commit -m "Release 6-level Kolam: A Pongal Celebration"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-   git push -u origin main
-   ```
-3. On GitHub, open your repository and go to **Settings → Pages**.
-4. Under **Build and deployment → Source**, select **Deploy from a branch**.
-5. Choose Branch **`main`**, Folder **`/ (root)`**, and click **Save**.
-6. Wait 1–2 minutes for GitHub to build your site, then open:
-   `https://<your-username>.github.io/<your-repo-name>/`
-7. Test the live URL on both desktop and mobile (menu, all 6 levels, Hint/Reset, progression, saved progress, completion screen, and browser console).
+### Play Online
+
+Play the game here:
+
+🎮 **[https://n-136.github.io/kolam-pongal/](https://n-136.github.io/kolam-pongal/)**
+
+### Hosting Details
+
+- **Platform:** GitHub Pages
+- **Repository:** [N-136/kolam-pongal](https://github.com/N-136/kolam-pongal)
+- **Branch:** `main`
+- **Deployment folder:** `/ (root)`
+- **Build process:** No build step required.
+
+### Updating the Live Game
+
+If you make changes to the project, follow these steps from the project folder:
+
+```bash
+git add .
+git commit -m "Describe your changes"
+git push origin main
+```
+
+GitHub Pages automatically deploys the latest changes from the `main` branch.
+
+You can check the deployment status under **GitHub Repository → Actions**.
+
+### Running Your Own Deployment
+
+If you want to host your own copy:
+
+1. Fork or create a copy of this repository on GitHub.
+2. Open your repository and navigate to **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Select the `main` branch and `/ (root)` folder.
+5. Click **Save**.
+6. Wait for GitHub Pages to publish your site.
+7. Open the deployment URL shown in your Pages settings.
+
+No paid hosting, external APIs, or build tools are required.
 
 ---
 
