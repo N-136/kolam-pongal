@@ -33,9 +33,13 @@ Inspired by this tradition, **Kolam: A Pongal Celebration** transforms the art o
 
 ## Screenshots
 
-| Main Menu (Desktop) | Level Select (6 Levels) | Level 6 — Thai Thirunaal (Mobile) |
+| Level 3 — Gameplay | Level 3 — End Screen | Level 6 — Thai Thirunaal (Mobile) |
 | :---: | :---: | :---: |
-| ![Main Menu](screenshots/main-menu.png) | ![Level Select](screenshots/level-select.png) | ![Level 6 Mobile](screenshots/level-6-mobile.png) |
+| ![Level 3 Gameplay](screenshots/level-3-gameplay.png) | ![Level 3 End Screen](screenshots/level-3-endscreen.png) | ![Level 6 Mobile](screenshots/level-6-mobile.png) |
+
+| Main Menu (Desktop) | Level Select (6 Levels) |
+| :---: | :---: |
+| ![Main Menu](screenshots/main-menu.png) | ![Level Select](screenshots/level-select.png) |
 
 ---
 
