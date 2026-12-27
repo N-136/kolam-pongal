@@ -68,14 +68,6 @@ Built entirely with **free, zero-dependency HTML, CSS, vanilla JavaScript, SVG, 
 
 ---
 
-## Play the Game
-
-Play **Kolam: A Pongal Celebration** directly in your browser:
-
-–> https://n-136.github.io/kolam-pongal/
-
----
-
 ## Technologies Used
 
 - **HTML5** (semantic markup & Canvas 2D)
