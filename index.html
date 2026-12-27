@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Kolam: A Pongal Celebration — A meditative geometric puzzle game inspired by traditional Tamil pulli kolam art." />
+  <title>Kolam: A Pongal Celebration</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient decorative background canvas (subtle floating rice-flour motes & warm glow) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle corner Pongal flourishes (traditional geometric kolam & mango-leaf motifs) -->
+  <svg class="corner-flourish top-left" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M8 8 L78 8 M8 8 L8 78" stroke="currentColor" stroke-width="1.4" fill="none" />
+    <path d="M14 14 L52 14 M14 14 L14 52" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.55" />
+    <path d="M18 18 Q44 18 44 44 Q18 44 18 18 Z" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.78" />
+    <path d="M26 26 Q38 26 38 38 Q26 38 26 26 Z" fill="#B96C79" opacity="0.35" />
+    <circle cx="18" cy="18" r="2.6" fill="currentColor" />
+    <circle cx="56" cy="18" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="18" cy="56" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="88" cy="8" r="1.8" fill="currentColor" opacity="0.6" />
+    <circle cx="8" cy="88" r="1.8" fill="currentColor" opacity="0.6" />
+  </svg>
+  <svg class="corner-flourish top-right" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M8 8 L78 8 M8 8 L8 78" stroke="currentColor" stroke-width="1.4" fill="none" />
+    <path d="M14 14 L52 14 M14 14 L14 52" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.55" />
+    <path d="M18 18 Q44 18 44 44 Q18 44 18 18 Z" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.78" />
+    <path d="M26 26 Q38 26 38 38 Q26 38 26 26 Z" fill="#B96C79" opacity="0.35" />
+    <circle cx="18" cy="18" r="2.6" fill="currentColor" />
+    <circle cx="56" cy="18" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="18" cy="56" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="88" cy="8" r="1.8" fill="currentColor" opacity="0.6" />
+    <circle cx="8" cy="88" r="1.8" fill="currentColor" opacity="0.6" />
+  </svg>
+  <svg class="corner-flourish bottom-left" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M8 8 L78 8 M8 8 L8 78" stroke="currentColor" stroke-width="1.4" fill="none" />
+    <path d="M14 14 L52 14 M14 14 L14 52" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.55" />
+    <path d="M18 18 Q44 18 44 44 Q18 44 18 18 Z" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.78" />
+    <path d="M26 26 Q38 26 38 38 Q26 38 26 26 Z" fill="#B96C79" opacity="0.35" />
+    <circle cx="18" cy="18" r="2.6" fill="currentColor" />
+    <circle cx="56" cy="18" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="18" cy="56" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="88" cy="8" r="1.8" fill="currentColor" opacity="0.6" />
+    <circle cx="8" cy="88" r="1.8" fill="currentColor" opacity="0.6" />
+  </svg>
+  <svg class="corner-flourish bottom-right" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M8 8 L78 8 M8 8 L8 78" stroke="currentColor" stroke-width="1.4" fill="none" />
+    <path d="M14 14 L52 14 M14 14 L14 52" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.55" />
+    <path d="M18 18 Q44 18 44 44 Q18 44 18 18 Z" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.78" />
+    <path d="M26 26 Q38 26 38 38 Q26 38 26 26 Z" fill="#B96C79" opacity="0.35" />
+    <circle cx="18" cy="18" r="2.6" fill="currentColor" />
+    <circle cx="56" cy="18" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="18" cy="56" r="2" fill="#78977C" opacity="0.78" />
+    <circle cx="88" cy="8" r="1.8" fill="currentColor" opacity="0.6" />
+    <circle cx="8" cy="88" r="1.8" fill="currentColor" opacity="0.6" />
+  </svg>
+
+  <main class="app-shell">
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <section id="menu-screen" class="screen active" aria-label="Main Menu">
+      <div class="menu-card">
+        <!-- Geometric Pongal & Pulli Kolam Emblem -->
+        <div class="emblem-wrap" aria-hidden="true">
+          <svg class="pongal-emblem" viewBox="0 0 180 180">
+            <defs>
+              <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D6A64D" stop-opacity="0.28" />
+                <stop offset="60%" stop-color="#B96C79" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#171923" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="90" cy="90" r="82" fill="url(#emblemGlow)" />
+            <!-- Outer dashed halo -->
+            <circle cx="90" cy="90" r="72" fill="none" stroke="#D6A64D" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.65" />
+            <!-- Rotating-style geometric lotus kolam -->
+            <path class="emblem-kolam"
+              d="M90 28 C108 28 112 50 105 64 C118 57 140 61 140 79 C140 97 118 101 105 94 C112 108 108 130 90 130 C72 130 68 108 75 94 C62 101 40 97 40 79 C40 61 62 57 75 64 C68 50 72 28 90 28 Z"
+              fill="none" stroke="#E8DCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              transform="translate(0, 11)" />
+            <!-- Traditional 5-dot pulli cluster inside emblem -->
+            <circle cx="90" cy="52" r="3" fill="#D6A64D" />
+            <circle cx="128" cy="90" r="3" fill="#D6A64D" />
+            <circle cx="90" cy="128" r="3" fill="#D6A64D" />
+            <circle cx="52" cy="90" r="3" fill="#D6A64D" />
+            <circle cx="90" cy="90" r="4.2" fill="#B96C79" stroke="#E8DCC6" stroke-width="1" />
+            <!-- Subtle sugarcane-inspired side ticks -->
+            <path d="M90 14 L90 24 M90 156 L90 166 M14 90 L24 90 M156 90 L166 90"
+              stroke="#78977C" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">PONGAL SPECIAL · GEOMETRIC ART PUZZLE</p>
+        <h1 class="game-title">Kolam</h1>
+        <p class="game-subtitle">A Pongal Celebration</p>
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-diamond"></span>
+          <span class="divider-line"></span>
+        </div>
+        <p class="tagline">Celebrate Pongal through the art of kolam.</p>
+
+        <div class="menu-actions">
+          <button id="btn-start" class="btn btn-primary" type="button">
+            <span id="btn-start-label">Start Game</span>
+            <svg viewBox="0 0 20 20" class="btn-icon" aria-hidden="true">
+              <path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button id="btn-open-levels" class="btn btn-secondary" type="button">
+            Select Level
+          </button>
+          <button id="btn-instructions" class="btn btn-tertiary" type="button">
+            How to Play
+          </button>
+        </div>
+
+        <div class="menu-footer-note">
+          <span class="dot-sep sage"></span>
+          <span id="menu-progress-note">6 Levels · 0 / 18 Stars</span>
+          <span class="dot-sep rose"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="game-screen" class="screen" aria-label="Kolam Puzzle Game">
+      <header class="game-header">
+        <button id="btn-back-menu" class="icon-btn" type="button" aria-label="Back to Menu" title="Back to Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="icon-btn-label">Menu</span>
+        </button>
+
+        <div class="level-heading">
+          <span id="level-badge" class="level-badge">Level 1</span>
+          <h2 id="level-title" class="level-title">Udayam</h2>
+          <span id="level-subtitle" class="level-subtitle">Dawn Lotus · 5 Dots</span>
+          <div id="journey-dots" class="journey-dots" aria-hidden="true"></div>
+        </div>
+
+        <div class="header-right-actions">
+          <button id="btn-game-levels" class="icon-btn" type="button" aria-label="Select Level" title="Select Level">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <rect x="14" y="4" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <rect x="4" y="14" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <rect x="14" y="14" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+            <span class="icon-btn-label">Levels</span>
+          </button>
+          <button id="btn-game-help" class="icon-btn" type="button" aria-label="How to Play" title="How to Play">
+            <span class="help-glyph">?</span>
+            <span class="icon-btn-label">Guide</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="board-stage">
+        <div class="canvas-frame">
+          <canvas id="kolam-canvas" aria-label="Kolam tracing canvas"></canvas>
+        </div>
+        <div id="status-pill" class="status-pill" role="status" aria-live="polite">
+          Trace from the golden ring in one stroke
+        </div>
+      </div>
+
+      <footer class="game-controls">
+        <button id="btn-hint" class="btn btn-control" type="button" title="Show animated tracing guide (H)">
+          <svg viewBox="0 0 24 24" class="btn-icon-sm" aria-hidden="true">
+            <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V17h6v-.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Hint</span>
+        </button>
+
+        <div class="control-divider" aria-hidden="true"></div>
+
+        <button id="btn-reset" class="btn btn-control" type="button" title="Clear and try again (R)">
+          <svg viewBox="0 0 24 24" class="btn-icon-sm" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Reset</span>
+        </button>
+
+        <button id="btn-show-results" class="btn btn-control btn-accent hidden" type="button" title="View your score summary">
+          <svg viewBox="0 0 24 24" class="btn-icon-sm" aria-hidden="true">
+            <path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9l6.6-.9L12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+          <span>Results</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ==================== INSTRUCTIONS MODAL ==================== -->
+  <div id="instructions-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="instructions-title" hidden>
+    <div class="modal-card">
+      <button id="btn-close-instructions" class="modal-close" type="button" aria-label="Close instructions">&times;</button>
+      <p class="eyebrow">HOW TO PLAY</p>
+      <h2 id="instructions-title" class="modal-title">Trace the Pulli Kolam</h2>
+
+      <ol class="instruction-steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Follow the Guide</strong>
+            <p>Each kolam weaves gracefully around a grid of dots (<em>pulli</em>). Look for the pulsing golden ring to begin.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>One Continuous Stroke</strong>
+            <p>Press and drag with your mouse or finger to trace the whole pattern without lifting until the loop is complete.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Balance Coverage &amp; Precision</strong>
+            <p>Lifting finishes your stroke and scores how completely and accurately you followed the guide. Random lines won't fool it!</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="star-legend" aria-label="Star scoring guide">
+        <div class="legend-item">
+          <span class="legend-stars">★★★</span>
+          <span>90–100%</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-stars">★★<span class="dim">★</span></span>
+          <span>75–89%</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-stars">★<span class="dim">★★</span></span>
+          <span>60–74%</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-label-retry">Retry</span>
+          <span>Below 60%</span>
+        </div>
+      </div>
+
+      <p class="modal-tip">Tip: Use <strong>Hint</strong> (<code>H</code>) to watch the stroke animate, and <strong>Reset</strong> (<code>R</code>) to clear anytime.</p>
+
+      <div class="modal-actions">
+        <button id="btn-instructions-play" class="btn btn-primary" type="button">Start Tracing</button>
+        <button id="btn-instructions-back" class="btn btn-secondary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS MODAL ==================== -->
+  <div id="results-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="results-title" hidden>
+    <div class="modal-card results-card">
+      <p id="results-eyebrow" class="eyebrow">LEVEL COMPLETE</p>
+      <h2 id="results-title" class="modal-title">Beautiful Kolam!</h2>
+
+      <div id="results-stars" class="stars-display" aria-label="Star rating">
+        <svg class="star-svg" viewBox="0 0 24 24" data-star="1"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5L2.5 9.3l6.6-.9L12 2.4z" /></svg>
+        <svg class="star-svg" viewBox="0 0 24 24" data-star="2"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5L2.5 9.3l6.6-.9L12 2.4z" /></svg>
+        <svg class="star-svg" viewBox="0 0 24 24" data-star="3"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5L2.5 9.3l6.6-.9L12 2.4z" /></svg>
+      </div>
+
+      <div class="accuracy-readout">
+        <span id="results-accuracy" class="accuracy-value">0%</span>
+        <span class="accuracy-label">Accuracy</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-head">
+            <span>Coverage</span>
+            <strong id="metric-coverage">0%</strong>
+          </div>
+          <div class="metric-bar"><div id="bar-coverage" class="metric-fill sage-fill"></div></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-head">
+            <span>Precision</span>
+            <strong id="metric-precision">0%</strong>
+          </div>
+          <div class="metric-bar"><div id="bar-precision" class="metric-fill gold-fill"></div></div>
+        </div>
+      </div>
+
+      <p id="results-feedback" class="results-feedback"></p>
+
+      <div class="modal-actions">
+        <button id="btn-next-level" class="btn btn-primary hidden" type="button">Next Level</button>
+        <button id="btn-retry" class="btn btn-primary" type="button">Try Again</button>
+        <button id="btn-view-kolam" class="btn btn-secondary" type="button">Admire Kolam</button>
+        <button id="btn-results-menu" class="btn btn-tertiary" type="button">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL SELECT MODAL ==================== -->
+  <div id="levels-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="levels-title" hidden>
+    <div class="modal-card levels-card">
+      <button id="btn-close-levels" class="modal-close" type="button" aria-label="Close level select">&times;</button>
+      <p class="eyebrow">CHOOSE YOUR KOLAM</p>
+      <h2 id="levels-title" class="modal-title">Level Select</h2>
+      <p class="levels-summary-note">Score 60% or higher on a level to unlock the next one.</p>
+
+      <div id="levels-list" class="levels-list"></div>
+
+      <div class="modal-actions">
+        <button id="btn-levels-close-btn" class="btn btn-secondary" type="button">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FINAL COMPLETION MODAL ==================== -->
+  <div id="completion-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
+    <div class="modal-card completion-card">
+      <div class="completion-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="rgba(214, 166, 77, 0.1)" stroke="#D6A64D" stroke-width="1" stroke-dasharray="3 5" />
+          <path d="M60 12 L60 22 M60 98 L60 108 M12 60 L22 60 M98 60 L108 60 M26 26 L33 33 M87 87 L94 94 M94 26 L87 33 M33 87 L26 94"
+            stroke="#D6A64D" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+          <!-- Ceremonial Pongal pot geometric silhouette -->
+          <path d="M40 56 C38 74 44 88 60 88 C76 88 82 74 80 56 Z" fill="#B96C79" stroke="#E8DCC6" stroke-width="1.8" />
+          <rect x="44" y="48" width="32" height="8" rx="4" fill="#D6A64D" stroke="#E8DCC6" stroke-width="1.4" />
+          <!-- Rising sweet Pongal foam crest -->
+          <path d="M48 48 C50 40 56 38 60 42 C64 38 70 40 72 48" fill="#E8DCC6" />
+          <!-- Subtle steam wisps -->
+          <path d="M52 34 C50 28 54 25 52 20 M60 32 C58 26 62 23 60 18 M68 34 C66 28 70 25 68 20"
+            fill="none" stroke="#E8DCC6" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">PONGAL CELEBRATION COMPLETE</p>
+      <h2 id="completion-title" class="modal-title">Iniya Pongal!</h2>
+      <p class="completion-subtitle">You traced all six traditional kolam patterns across the Pongal collection.</p>
+
+      <div class="total-stars-panel">
+        <span class="total-stars-label">TOTAL STARS EARNED</span>
+        <div class="total-stars-value">
+          <span id="completion-total-stars">0</span>
+          <span id="completion-total-stars-max" class="total-stars-max">/ 18</span>
+          <span class="total-stars-glyph" aria-hidden="true">★</span>
+        </div>
+      </div>
+
+      <div id="completion-breakdown" class="completion-breakdown"></div>
+
+      <div class="modal-actions">
+        <button id="btn-completion-replay" class="btn btn-primary" type="button">Play Again</button>
+        <button id="btn-completion-levels" class="btn btn-secondary" type="button">Level Select</button>
+        <button id="btn-completion-menu" class="btn btn-tertiary" type="button">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in dependency order (works cleanly over file:// and GitHub Pages) -->
+  <script src="js/levels.js"></script>
+  <script src="js/kolam.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
